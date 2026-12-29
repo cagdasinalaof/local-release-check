@@ -1,20 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 280" role="img" aria-labelledby="title desc">
-<title id="title">Local Release Check — release engineering</title>
-<desc id="desc">Minimal editorial type-led brand banner for Local Release Check.</desc>
-<rect width="1280" height="280" rx="8" fill="#151b23"/>
-<path d="M49 35v210" stroke="#68c7ac" stroke-width="5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 310" role="img" aria-labelledby="title desc">
+<title id="title">Local Release Check — check, package, verify</title>
+<desc id="desc">Original typographic project branding, not a screen mockup.</desc>
+<rect width="1280" height="310" rx="12" fill="#101722"/>
+<rect x="0" y="0" width="426" height="5" fill="#50a8ff"/><rect x="426" y="0" width="427" height="5" fill="#ffc66d"/><rect x="853" y="0" width="427" height="5" fill="#56dfad"/>
+<g transform="translate(55 48)">
+<rect width="50" height="50" rx="9" fill="#1e354e"/>
+<path d="m16 15 10 10-10 10m15 0h10" fill="none" stroke="#79beff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
 <g font-family="Arial,Helvetica,sans-serif">
- <text x="78" y="62" font-size="17" letter-spacing="2.8" font-weight="600" fill="#8fa3b2">DEVELOPER TOOLING / OPEN SOURCE</text>
- <text x="75" y="132" font-size="55" font-weight="700" letter-spacing="-1.5" fill="#f2f5f7">Local Release Check</text>
- <text x="78" y="176" font-size="24" fill="#b6c2cb">Local tests. Verified release archives.</text>
- <text x="78" y="229" font-size="17" fill="#9badb9">Python 3.10+  /  MIT  /  Public preview</text>
+ <text x="120" y="68" font-size="15" font-weight="700" letter-spacing="2.1" fill="#79beff">RELEASE ENGINEERING</text>
+ <text x="120" y="90" font-size="15" fill="#a4b4c5">A practical tool for developers</text>
+ <text x="53" y="160" font-size="56" font-weight="700" letter-spacing="-1.6" fill="#f5f7fa">Local Release Check</text>
+ <text x="56" y="201" font-size="24" fill="#becad7">Local tests. Verified release archives.</text>
+ <text x="56" y="257" font-size="17" fill="#9fadc1">Python 3.10+   /   MIT licence   /   Public preview</text>
 </g>
-<path d="M858 35v210" fill="none" stroke="#33404b" stroke-width="1"/>
+<path d="M777 45v220" stroke="#324153" stroke-width="1"/>
 <g font-family="DejaVu Sans Mono,Consolas,monospace">
- <text x="894" y="75" font-size="16" fill="#8fa3b2" letter-spacing="1">RELEASE WORKFLOW</text>
- <text x="894" y="124" font-size="20" fill="#68c7ac">01</text><text x="946" y="124" font-size="20" font-weight="bold" fill="#f2f5f7">CHECK</text>
- <text x="894" y="169" font-size="20" fill="#68c7ac">02</text><text x="946" y="169" font-size="20" font-weight="bold" fill="#f2f5f7">PACKAGE</text>
- <text x="894" y="214" font-size="20" fill="#68c7ac">03</text><text x="946" y="214" font-size="20" font-weight="bold" fill="#f2f5f7">VERIFY</text>
+ <text x="813" y="65" font-size="15" fill="#9fadc1" letter-spacing="1.2">RELEASE WORKFLOW</text>
+ <path d="M832 116v100" fill="none" stroke="#435365" stroke-width="2"/>
+ <rect x="811" y="94" width="42" height="42" rx="8" fill="#203a54"/><text x="819" y="120" font-size="16" font-weight="bold" fill="#79beff">01</text>
+ <text x="872" y="118" font-size="20" font-weight="bold" fill="#f5f7fa">CHECK</text><text x="872" y="139" font-size="14" fill="#9fadc1">trusted commands</text>
+ <rect x="811" y="154" width="42" height="42" rx="8" fill="#443724"/><text x="819" y="180" font-size="16" font-weight="bold" fill="#ffc66d">02</text>
+ <text x="872" y="178" font-size="20" font-weight="bold" fill="#f5f7fa">PACKAGE</text><text x="872" y="199" font-size="14" fill="#9fadc1">prepared staging</text>
+ <rect x="811" y="214" width="42" height="42" rx="8" fill="#21473c"/><text x="819" y="240" font-size="16" font-weight="bold" fill="#56dfad">03</text>
+ <text x="872" y="238" font-size="20" font-weight="bold" fill="#f5f7fa">VERIFY</text><text x="872" y="259" font-size="14" fill="#9fadc1">SHA-256 manifest</text>
 </g>
-<path d="M1171 201l9 9 18-20" fill="none" stroke="#68c7ac" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter"/>
+<path d="m1200 227 8 8 16-18" fill="none" stroke="#56dfad" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
