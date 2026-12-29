@@ -1,5 +1,7 @@
 # Local Release Check
 
+[![MIT](https://img.shields.io/badge/License-MIT-2c8c76)](LICENSE) [![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab)](https://www.python.org/) [![Release](https://img.shields.io/badge/Release-v0.1.0-304b65)](../../releases)
+
 **Test locally. Package deliberately. Verify before publishing.**
 
 A lightweight, offline-first release gate for developers who want evidence before uploading build artifacts. No external runtime dependencies, no hosted service, no automatic GitHub upload. Python 3.10+.
@@ -8,6 +10,16 @@ A lightweight, offline-first release gate for developers who want evidence befor
 
 <details open>
 <summary>🇬🇧 English</summary>
+
+### Why another release tool?
+
+CI is valuable, but not every local iteration needs a remote runner. Local Release Check complements CI: it separates the verification of the commands you trust from inspection of the actual deliverable. Unlike a workflow emulator, it intentionally does not pretend to implement GitHub Actions. Keep cross-platform CI for final releases and use real signing where authenticity matters.
+
+| Stage | Evidence | Failure behaviour |
+|---|---|---|
+| Check | Exit codes and duration | Stop on the first failure |
+| Package | Explicit staged files and hashes | Refuse unsafe paths and existing output |
+| Verify | Exact archive membership, CRC and SHA-256 | Report failure without extraction |
 
 ### What it does
 - Runs explicitly trusted local build or test commands and stops on failure.
@@ -34,6 +46,10 @@ On Windows, use `py -3` or `python` instead of `python3` as appropriate. Command
 
 ### What it does not do
 It is not a GitHub Actions emulator, malware scanner, secret scanner, package signature or an authenticity proof. An internal hash manifest detects accidental or unauthorised changes relative to that manifest, but an attacker could replace both. Publish the archive digest through a trusted independent channel or use a signature. A conservative filename denylist is a backup, not a substitute for auditing staging. Only execute a configuration you have reviewed. Use a stable, trusted staging folder; concurrent changes and adversarial local filesystem races are outside the current threat model.
+
+### Downloads and checksums
+
+Use the release page to obtain the portable Python zipapp, source ZIP and checksum list. The zipapp requires Python 3.10+; it is not an installer or native binary. Compare the downloaded file hash against the trusted release checksum before use. For example: `sha256sum local-release-check.pyz` (Linux), `shasum -a 256 local-release-check.pyz` (macOS), or `Get-FileHash local-release-check.pyz -Algorithm SHA256` (PowerShell). Run `python local-release-check.pyz --help`.
 
 ### Tests
 ```sh
@@ -83,6 +99,69 @@ python3 -m unittest discover -s tests -v
 Örnek komutları kendi projenize uyarlayın; yalnız inceleyip güvendiğiniz yapılandırmaları çalıştırın. Dağıtım klasöründe sadece paylaşılması uygun dosyalar bulunmalıdır. Windows'ta `py -3` veya `python` kullanılabilir. Araç, zararlı yazılım/gizli bilgi tarayıcısı ya da dijital imza değildir. Manifest tek başına yayıncının kimliğini kanıtlamaz; arşiv özetini güvenilir ayrı bir kanaldan paylaşın. Erken aşamadaki bu sürüm Linux'ta test edildi; Windows ve macOS doğrulaması bekliyor.
 
 </details>
+
+<details>
+<summary>🇪🇸 Español</summary>
+
+### Propósito
+Local Release Check es una herramienta ligera que permite ejecutar comprobaciones locales explícitamente autorizadas, preparar un ZIP de publicación y verificar su integridad sin extraerlo. Complementa la integración continua; no emula GitHub Actions ni sustituye las pruebas en distintas plataformas.
+
+- Ejecuta comandos de compilación y pruebas de confianza; se detiene ante un fallo.
+- Empaqueta un directorio de preparación específico y crea un manifiesto SHA-256.
+- Comprueba que no falten ni sobren archivos, que no se hayan modificado y que las rutas sean seguras.
+- Genera un resultado JSON con el resumen de la verificación.
+
+```sh
+python3 releasecheck.py release example-steps.json staging dist/my-app.zip --trust-config
+python3 releasecheck.py verify dist/my-app.zip
+python3 -m unittest discover -s tests -v
+```
+
+Revise la configuración y adapte los comandos al proyecto antes de ejecutarlos. Incluya en el directorio de preparación únicamente archivos destinados a la distribución. La aplicación portátil .pyz requiere Python 3.10 o posterior; compruebe su SHA-256 con el archivo de sumas de la versión publicada. Este prototipo no analiza malware ni secretos y no proporciona firma digital. El manifiesto por sí solo no demuestra la autenticidad del editor. Probado en Linux; Windows y macOS requieren validación independiente.
+
+</details>
+
+<details>
+<summary>🇰🇷 한국어</summary>
+
+### 프로젝트 소개
+Local Release Check는 공개 배포 전에 로컬 빌드 및 테스트, 패키징, 무결성 검증을 수행하는 경량 도구입니다. 클라우드 CI를 대체하지 않고 보완하며, GitHub Actions 에뮬레이터가 아닙니다. Python 표준 라이브러리만 사용합니다.
+
+- 신뢰할 수 있는 빌드 및 테스트 명령을 실행하고 실패하면 즉시 중단합니다.
+- 배포용 준비 디렉터리를 ZIP으로 묶고 SHA-256 파일 매니페스트를 생성합니다.
+- 압축을 풀지 않고 누락, 추가, 변경, 중복 파일 및 안전하지 않은 경로를 확인합니다.
+- JSON 검증 결과와 압축 파일의 해시를 출력합니다.
+
+```sh
+python3 releasecheck.py release example-steps.json staging dist/my-app.zip --trust-config
+python3 releasecheck.py verify dist/my-app.zip
+python3 -m unittest discover -s tests -v
+```
+
+실행 전에 구성 파일을 검토하고 프로젝트에 맞게 명령을 수정하세요. 배포 가능한 파일만 준비 디렉터리에 포함해야 합니다. 휴대용 .pyz 파일은 Python 3.10 이상이 필요하며, 릴리스 페이지의 SHA-256 체크섬과 비교하여 확인할 수 있습니다. 이 도구는 악성코드 검사기, 비밀정보 검사기 또는 디지털 서명 도구가 아닙니다. 매니페스트만으로 배포자의 진위를 증명할 수 없습니다. Linux에서 테스트했으며 Windows 및 macOS 환경은 별도 검증이 필요합니다.
+
+</details>
+
+## Verified evidence — not a mock-up
+
+Actual execution on Linux with Python 3.12.16, 29 December 2026 UTC:
+
+| Check | Observed result |
+|---|---|
+| Unit tests | 14/14 passed |
+| Portable zipapp version | 0.1.0 |
+| Package + verification | Passed using synthetic staged file |
+| SHA-256 mismatch / extra file / unsafe path | Rejected in unit tests |
+| Windows / macOS | Not independently verified |
+
+The original test transcript is provided in the release assets. For the actual console, run the commands in Quick start; no simulated GUI screenshot is provided.
+
+## Roadmap
+
+- Independent Windows and macOS verification.
+- Signed release provenance and externally trusted checksums.
+- Richer reports and opt-in framework examples.
+- Cross-platform packaging improvements, with compatibility evidence.
 
 ## Contributing
 
