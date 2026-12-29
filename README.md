@@ -6,7 +6,7 @@
 
 A lightweight, offline-first release gate for developers who want evidence before uploading build artifacts. No external runtime dependencies, no hosted service, no automatic GitHub upload. Python 3.10+.
 
-> **Status:** Early v0.1.0 prototype. Linux tests have run; Windows and macOS still require independent validation. The tool does not replace CI or code signing.
+> **Status:** Early v0.1.0 prototype. Linux and Windows local tests passed; macOS and independent review remain pending. The tool does not replace CI or code signing.
 
 <details open>
 <summary>🇬🇧 English</summary>
@@ -75,7 +75,7 @@ python3 releasecheck.py verify dist/my-app.zip
 python3 -m unittest discover -s tests -v
 ```
 
-请先审查配置并替换示例命令，且只将允许公开发布的文件放入暂存目录。Windows 可使用 `py -3` 或 `python`。本工具不是恶意软件或密钥扫描器，也不提供数字签名；哈希清单不能单独证明发布者身份。请通过可信的独立渠道发布哈希值。当前为早期原型，Linux 已测试，Windows 和 macOS 尚待独立验证。
+请先审查配置并替换示例命令，且只将允许公开发布的文件放入暂存目录。Windows 可使用 `py -3` 或 `python`。本工具不是恶意软件或密钥扫描器，也不提供数字签名；哈希清单不能单独证明发布者身份。请通过可信的独立渠道发布哈希值。当前为早期原型，Linux 和 Windows 本地测试通过；macOS 尚待验证。
 
 </details>
 
@@ -96,7 +96,7 @@ python3 releasecheck.py verify dist/my-app.zip
 python3 -m unittest discover -s tests -v
 ```
 
-Örnek komutları kendi projenize uyarlayın; yalnız inceleyip güvendiğiniz yapılandırmaları çalıştırın. Dağıtım klasöründe sadece paylaşılması uygun dosyalar bulunmalıdır. Windows'ta `py -3` veya `python` kullanılabilir. Araç, zararlı yazılım/gizli bilgi tarayıcısı ya da dijital imza değildir. Manifest tek başına yayıncının kimliğini kanıtlamaz; arşiv özetini güvenilir ayrı bir kanaldan paylaşın. Erken aşamadaki bu sürüm Linux'ta test edildi; Windows ve macOS doğrulaması bekliyor.
+Örnek komutları kendi projenize uyarlayın; yalnız inceleyip güvendiğiniz yapılandırmaları çalıştırın. Dağıtım klasöründe sadece paylaşılması uygun dosyalar bulunmalıdır. Windows'ta `py -3` veya `python` kullanılabilir. Araç, zararlı yazılım/gizli bilgi tarayıcısı ya da dijital imza değildir. Manifest tek başına yayıncının kimliğini kanıtlamaz; arşiv özetini güvenilir ayrı bir kanaldan paylaşın. Erken aşamadaki bu sürüm Linux ve Windows yerel testleri geçti; macOS doğrulaması bekliyor.
 
 </details>
 
@@ -117,7 +117,7 @@ python3 releasecheck.py verify dist/my-app.zip
 python3 -m unittest discover -s tests -v
 ```
 
-Revise la configuración y adapte los comandos al proyecto antes de ejecutarlos. Incluya en el directorio de preparación únicamente archivos destinados a la distribución. La aplicación portátil .pyz requiere Python 3.10 o posterior; compruebe su SHA-256 con el archivo de sumas de la versión publicada. Este prototipo no analiza malware ni secretos y no proporciona firma digital. El manifiesto por sí solo no demuestra la autenticidad del editor. Probado en Linux; Windows y macOS requieren validación independiente.
+Revise la configuración y adapte los comandos al proyecto antes de ejecutarlos. Incluya en el directorio de preparación únicamente archivos destinados a la distribución. La aplicación portátil .pyz requiere Python 3.10 o posterior; compruebe su SHA-256 con el archivo de sumas de la versión publicada. Este prototipo no analiza malware ni secretos y no proporciona firma digital. El manifiesto por sí solo no demuestra la autenticidad del editor. Pruebas locales superadas en Linux y Windows; macOS aún no probado.
 
 </details>
 
@@ -138,7 +138,7 @@ python3 releasecheck.py verify dist/my-app.zip
 python3 -m unittest discover -s tests -v
 ```
 
-실행 전에 구성 파일을 검토하고 프로젝트에 맞게 명령을 수정하세요. 배포 가능한 파일만 준비 디렉터리에 포함해야 합니다. 휴대용 .pyz 파일은 Python 3.10 이상이 필요하며, 릴리스 페이지의 SHA-256 체크섬과 비교하여 확인할 수 있습니다. 이 도구는 악성코드 검사기, 비밀정보 검사기 또는 디지털 서명 도구가 아닙니다. 매니페스트만으로 배포자의 진위를 증명할 수 없습니다. Linux에서 테스트했으며 Windows 및 macOS 환경은 별도 검증이 필요합니다.
+실행 전에 구성 파일을 검토하고 프로젝트에 맞게 명령을 수정하세요. 배포 가능한 파일만 준비 디렉터리에 포함해야 합니다. 휴대용 .pyz 파일은 Python 3.10 이상이 필요하며, 릴리스 페이지의 SHA-256 체크섬과 비교하여 확인할 수 있습니다. 이 도구는 악성코드 검사기, 비밀정보 검사기 또는 디지털 서명 도구가 아닙니다. 매니페스트만으로 배포자의 진위를 증명할 수 없습니다. Linux 및 Windows 로컬 테스트 통과, macOS 미검증.
 
 </details>
 
@@ -152,9 +152,10 @@ Actual execution on Linux with Python 3.12.16, 29 December 2026 UTC:
 | Portable zipapp version | 0.1.0 |
 | Package + verification | Passed using synthetic staged file |
 | SHA-256 mismatch / extra file / unsafe path | Rejected in unit tests |
-| Windows / macOS | Not independently verified |
+| Windows · Python 3.14.4 | 14/14 passed; portable package and verify passed |
+| macOS | Not tested |
 
-The original test transcript is provided in the release assets. For the actual console, run the commands in Quick start; no simulated GUI screenshot is provided.
+The Linux test transcript is provided in the release assets. Windows was retested locally using the exact downloaded source archive and portable zipapp; this result was obtained after the source archive was produced and is recorded in the release notes. For the actual console, run the commands in Quick start; no simulated GUI screenshot is provided.
 
 ## Roadmap
 
