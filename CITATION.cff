@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, cite this repository and the release version."
+title: "Local Release Check"
+type: software
+authors:
+  - family-names: "İNAL"
+    given-names: "Çağdaş"
+    website: "https://www.cagdasinal.com.tr/"
+version: "0.1.0"
+license: MIT
+repository-code: "https://github.com/cagdasinalaof/local-release-check"
+url: "https://github.com/cagdasinalaof/local-release-check/releases/tag/v0.1.0"
+keywords:
+  - release-engineering
+  - software-packaging
+  - checksum
+  - offline-first
+  - reproducibility

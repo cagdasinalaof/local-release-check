@@ -1,0 +1,23 @@
+# Local Release Check
+
+> Offline-first Python command-line release gate: run explicitly trusted local commands, package a developer-prepared staging directory, and verify ZIP integrity using a SHA-256 manifest.
+
+- Current published release: v0.1.0 public preview.
+- Licence: MIT. Maintainer: Çağdaş İNAL.
+- Runtime: Python 3.10+ with standard library only, no required network connection.
+- Verified evidence: 14/14 unit tests locally on Linux (Python 3.12.16) and Windows (Python 3.14.4); macOS untested. Results are local, not CI status or a third-party certification.
+- Boundaries: no automatic upload, secret or malware scanning, code signing, or protection against concurrent hostile modification of local staging. Do not run unreviewed command configurations.
+
+## Documentation
+
+- [Repository and five-language README](https://github.com/cagdasinalaof/local-release-check): English, Turkish, Simplified Chinese, Spanish, Korean; features and limitations.
+- [Release v0.1.0](https://github.com/cagdasinalaof/local-release-check/releases/tag/v0.1.0): portable Python zipapp, source archive, checksums, test transcript.
+- [Quick start](https://github.com/cagdasinalaof/local-release-check/blob/main/docs/quickstart.md): reproduce a minimal synthetic package.
+- [Real CLI demo transcript](https://github.com/cagdasinalaof/local-release-check/blob/main/docs/demo-transcript.md): test, package, verify and failure evidence.
+- [Security policy](https://github.com/cagdasinalaof/local-release-check/blob/main/SECURITY.md): trust boundaries and reporting.
+- [Contributions](https://github.com/cagdasinalaof/local-release-check/blob/main/CONTRIBUTING.md): synthetic reproductions and failure tests.
+
+## Optional
+
+- [Maintainer's website](https://www.cagdasinal.com.tr/): public portfolio.
+- [Bibliographic Verification Lab](https://huggingface.co/spaces/cagdasinal/bibliographic-verification-demo): separate research prototype, not a dependency or a feature of Local Release Check.

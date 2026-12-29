@@ -1,0 +1,49 @@
+{
+  "date_utc": "2026-12-29T23:29:23.579060+00:00",
+  "platform": "Linux",
+  "release": "v0.1.0",
+  "steps": [
+    {
+      "label": "Python runtime",
+      "command": "python --version",
+      "output": "Python 3.12.16",
+      "exit": 0
+    },
+    {
+      "label": "Verified release zipapp",
+      "command": "python local-release-check.pyz --version",
+      "output": "0.1.0",
+      "exit": 0
+    },
+    {
+      "label": "Independent local test run",
+      "command": "python -m unittest discover -s tests -v",
+      "output": "test_case_collision (test_releasecheck.ReleaseTests.test_case_collision) ... ok\ntest_existing_output (test_releasecheck.ReleaseTests.test_existing_output) ... ok\ntest_extra_file (test_releasecheck.ReleaseTests.test_extra_file) ... ok\ntest_inside_staging (test_releasecheck.ReleaseTests.test_inside_staging) ... ok\ntest_invalid_names (test_releasecheck.ReleaseTests.test_invalid_names) ... ok\ntest_missing_manifest (test_releasecheck.ReleaseTests.test_missing_manifest) ... ok\ntest_pack_and_verify (test_releasecheck.ReleaseTests.test_pack_and_verify) ... ok\ntest_reproducibility (test_releasecheck.ReleaseTests.test_reproducibility) ... ok\ntest_secret_rejection (test_releasecheck.ReleaseTests.test_secret_rejection) ... ok\ntest_size_limit (test_releasecheck.ReleaseTests.test_size_limit) ... ok\ntest_step_failure_stops (test_releasecheck.ReleaseTests.test_step_failure_stops) ... ok\ntest_step_success (test_releasecheck.ReleaseTests.test_step_success) ... ok\ntest_symlink_rejection (test_releasecheck.ReleaseTests.test_symlink_rejection) ... ok\ntest_tamper (test_releasecheck.ReleaseTests.test_tamper) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.178s\n\nOK",
+      "exit": 0
+    },
+    {
+      "label": "Package synthetic file",
+      "command": "python local-release-check.pyz package staging dist/demo.zip",
+      "output": "{\n  \"status\": \"pass\",\n  \"files\": 1,\n  \"archive\": {\n    \"sha256\": \"6f7dd8954dad526244150ff42ee5291bae1d2831020e0f8d8bca8c6501be3237\",\n    \"bytes\": 408\n  }\n}",
+      "exit": 0
+    },
+    {
+      "label": "Verify authentic ZIP",
+      "command": "python local-release-check.pyz verify dist/demo.zip",
+      "output": "{\n  \"status\": \"pass\",\n  \"files\": 1,\n  \"archive\": {\n    \"sha256\": \"6f7dd8954dad526244150ff42ee5291bae1d2831020e0f8d8bca8c6501be3237\",\n    \"bytes\": 408\n  }\n}",
+      "exit": 0
+    },
+    {
+      "label": "Controlled negative case",
+      "command": "python -m zipfile -l dist/modified.zip",
+      "output": "File Name                                             Modified             Size\nhello.txt                                      1980-01-01 00:00:00           54\nRELEASE-MANIFEST.json                          1980-01-01 00:00:00          162\nextra.txt                                      2026-12-30 02:29:22           20",
+      "exit": 0
+    },
+    {
+      "label": "Reject modified archive",
+      "command": "python local-release-check.pyz verify dist/modified.zip",
+      "output": "{\"status\": \"fail\", \"error\": \"manifest does not match archive contents\"}",
+      "exit": 1
+    }
+  ]
+}

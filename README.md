@@ -1,12 +1,24 @@
 # Local Release Check
 
-[![MIT](https://img.shields.io/badge/License-MIT-2c8c76)](LICENSE) [![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab)](https://www.python.org/) [![Release](https://img.shields.io/badge/Release-v0.1.0-304b65)](../../releases)
+![Local Release Check brand banner: test, package, verify](docs/cover.svg)
+
+[![MIT](https://img.shields.io/badge/License-MIT-2c8c76)](LICENSE) [![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab)](https://www.python.org/) [![Release](https://img.shields.io/badge/Release-v0.1.0-304b65)](../../releases) [![Local Linux tests](https://img.shields.io/badge/Linux%20local-14%2F14-207b56)](#verified-evidence--not-a-mock-up) [![Local Windows tests](https://img.shields.io/badge/Windows%20local-14%2F14-207b56)](#verified-evidence--not-a-mock-up)
 
 **Test locally. Package deliberately. Verify before publishing.**
 
 A lightweight, offline-first release gate for developers who want evidence before uploading build artifacts. No external runtime dependencies, no hosted service, no automatic GitHub upload. Python 3.10+.
 
 > **Status:** Early v0.1.0 prototype. Linux and Windows local tests passed; macOS and independent review remain pending. The tool does not replace CI or code signing.
+
+**[Download v0.1.0](https://github.com/cagdasinalaof/local-release-check/releases/tag/v0.1.0) · [Quick start](docs/quickstart.md) · [Test evidence](#verified-evidence--not-a-mock-up) · [Report an issue](https://github.com/cagdasinalaof/local-release-check/issues) · [Machine-readable project guide](llms.txt)**
+
+## See it work in 30 seconds
+
+![Recorded command output: tests pass, archive verifies, extra file is rejected](docs/release-demo.gif)
+
+*This 29.8-second visual replay uses actual captured output from the published v0.1.0 Python zipapp and source release on Linux. It is not a screenshot of a graphical application, a CI certification, or a speed benchmark. Every example uses synthetic files. [Read the raw transcript](docs/demo-transcript.md) or [JSON capture](docs/demo-transcript.json).*
+
+**Who is it for?** Developers who need to validate a prepared ZIP release before publishing, particularly when working offline or reducing unnecessary remote CI runs. It complements CI rather than replacing it.
 
 <details open>
 <summary>🇬🇧 English</summary>
@@ -28,6 +40,8 @@ CI is valuable, but not every local iteration needs a remote runner. Local Relea
 - Produces a JSON result and an archive hash suitable for independent release checks.
 
 ### Quick start
+
+For a reproducible, copy-and-paste example using the downloaded zipapp and a synthetic staging file, see the [quick-start guide](docs/quickstart.md).
 
 ```sh
 python3 releasecheck.py --help
@@ -200,10 +214,15 @@ Actual execution on Linux with Python 3.12.16, 29 December 2026 UTC:
 
 ## Roadmap
 
-- Independent Windows and macOS verification.
-- Signed release provenance and externally trusted checksums.
-- Richer reports and opt-in framework examples.
-- Cross-platform packaging improvements, with compatibility evidence.
+| Priority | Next milestone | Acceptance evidence |
+|---|---|---|
+| P0 | Independently repeat on macOS and minimum supported Python 3.10 | Recorded OS/interpreter, test result, archive verification |
+| P0 | Review ZIP input/resource limits and failure modes | Reproducible synthetic counterexamples, regression tests |
+| P1 | Standard Python wheel and clean-environment installation | Verified package metadata, clean install/uninstall, no runtime dependencies |
+| P1 | Release provenance with trusted external digest/signature | Reproducible artifact identity, externally verifiable signed evidence |
+| P2 | Additional real examples and richer JSON reporting | Documented reference workflows and acceptance tests |
+
+These are proposed milestones, not implemented features or promised dates. The public preview remains v0.1.0; documentation updates do not change the released archive.
 
 ## Contributing
 
@@ -211,4 +230,25 @@ Issues, reproducible failing tests, accessibility and cross-platform reports are
 
 ## Licence
 
-[MIT](LICENSE) · Maintainer: Çağdaş İNAL.
+[MIT](LICENSE) · Maintainer: [Çağdaş İNAL](https://www.cagdasinal.com.tr/) · [Software citation metadata](CITATION.cff).
+
+## Other public projects and research
+
+| Project | Purpose |
+|---|---|
+| [Defensive Source Audit](https://github.com/cagdasinalaof/defensive-source-audit) | Open-source defensive source-code auditing and reproducible verification. |
+| [Bibliographic Verification Lab — source](https://github.com/cagdasinalaof/bibliographic-verification-lab) | Exploratory research on independent review and evidence verification using fictional catalogue records. |
+| [Bibliographic Verification Lab — Hugging Face](https://huggingface.co/spaces/cagdasinal/bibliographic-verification-demo) | Interactive research prototype with multilingual interface and documented synthetic experiments, focused on model agreement, errors and independent evidence. Agreement alone is not proof of correctness. |
+| [Depth of Field](https://github.com/cagdasinalaof/depth-of-field) | Public optical depth-of-field project. |
+
+**Support separate research:** [Dynamic Decision Authority — Phase 1: Review Reliability Lab on Manifund](https://manifund.org/projects/dynamic-decision-authority--phase-1-review-reliability-lab) is a distinct civilian AI review-reliability research funding proposal. Voluntary contributions there support that research subject to the campaign's terms, not the maintenance or purchase of Local Release Check. No funding or endorsement is claimed.
+
+<details>
+<summary>Research links in other languages · Araştırma · 研究 · Investigación · 연구</summary>
+
+- **Türkçe:** [Hugging Face araştırma prototipi](https://huggingface.co/spaces/cagdasinal/bibliographic-verification-demo) kurgusal katalog kayıtlarında bağımsız kanıt doğrulaması ve model hatalarını inceler. [Manifund](https://manifund.org/projects/dynamic-decision-authority--phase-1-review-reliability-lab) ayrı araştırmanın gönüllü destek teklifidir; Local Release Check için ödeme değildir.
+- **简体中文：** [Hugging Face 研究原型](https://huggingface.co/spaces/cagdasinal/bibliographic-verification-demo) 使用虚构目录记录研究独立证据核验与模型错误。[Manifund](https://manifund.org/projects/dynamic-decision-authority--phase-1-review-reliability-lab) 是该独立研究的自愿资助提案，而非 Local Release Check 的收费。
+- **Español:** El [prototipo de investigación en Hugging Face](https://huggingface.co/spaces/cagdasinal/bibliographic-verification-demo) estudia la verificación independiente de evidencias y los errores de modelos con registros ficticios. [Manifund](https://manifund.org/projects/dynamic-decision-authority--phase-1-review-reliability-lab) corresponde a una propuesta separada de financiación voluntaria de la investigación; no es un pago por Local Release Check.
+- **한국어:** [Hugging Face 연구 프로토타입](https://huggingface.co/spaces/cagdasinal/bibliographic-verification-demo)은 가상의 목록 기록을 사용하여 독립적 증거 검증과 모델 오류를 연구합니다. [Manifund](https://manifund.org/projects/dynamic-decision-authority--phase-1-review-reliability-lab)는 별도의 연구 지원 제안이며 Local Release Check 사용료가 아닙니다.
+
+</details>
