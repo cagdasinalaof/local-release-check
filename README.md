@@ -142,6 +142,39 @@ python3 -m unittest discover -s tests -v
 
 </details>
 
+## Workflow at a glance
+
+```mermaid
+flowchart LR
+    A[Trusted build and test commands] --> B{Checks pass?}
+    B -- No --> X[Stop and report failure]
+    B -- Yes --> C[Developer-prepared staging files]
+    C --> D[ZIP plus SHA-256 manifest]
+    D --> E{Verify exact ZIP contents}
+    E -- Fail --> X
+    E -- Pass --> F[JSON result and archive hash]
+    F --> G[Human reviews and decides on publication]
+```
+
+<details>
+<summary>View the conceptual mind map</summary>
+
+![NotebookLM-generated conceptual map of documented features and test status](docs/release-mind-map.png)
+
+*Conceptual documentation generated in NotebookLM from public project facts and reviewed against the implementation. This is not a software UI screenshot.*
+
+</details>
+
+### Complementary tools — not a benchmark
+
+| Tool | Primary use | Where it runs | Packaging focus |
+|---|---|---|---|
+| Local Release Check | Explicit local checks and final ZIP integrity gate | Local Python, no external runtime dependencies | Built-in ZIP manifest and verification |
+| [act](https://github.com/nektos/act) | Run GitHub Actions workflows locally | Typically Docker; supported host runner options | Runs packaging actions defined by the workflow |
+| [GitHub Actions](https://docs.github.com/en/actions/get-started/understand-github-actions) | Repository event-driven automation and CI/CD | GitHub-hosted or self-hosted runners | Workflow-defined builds, tests and packaging |
+
+Use these together where useful. No comparative benchmark or cost-saving figure is claimed.
+
 ## Verified evidence — not a mock-up
 
 ![Actual Windows PowerShell run: 14 tests passed and archive verification succeeded](docs/windows-verification.png)
