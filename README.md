@@ -144,6 +144,10 @@ python3 -m unittest discover -s tests -v
 
 ## Verified evidence — not a mock-up
 
+![Actual Windows PowerShell run: 14 tests passed and archive verification succeeded](docs/windows-verification.png)
+
+*Owner-captured screenshot of the actual Windows rerun (Python 3.14.4; 14/14 passed, archive verification status pass). It is not a simulated interface.*
+
 Actual execution on Linux with Python 3.12.16, 29 December 2026 UTC:
 
 | Check | Observed result |
