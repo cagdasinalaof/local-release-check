@@ -155,7 +155,7 @@ Actual execution on Linux with Python 3.12.16, 29 December 2026 UTC:
 | Windows · Python 3.14.4 | 14/14 passed; portable package and verify passed |
 | macOS | Not tested |
 
-The Linux test transcript is provided in the release assets. Windows was retested locally using the exact downloaded source archive and portable zipapp; this result was obtained after the source archive was produced and is recorded in the release notes. For the actual console, run the commands in Quick start; no simulated GUI screenshot is provided.
+[Read the actual Windows console transcript](docs/windows-verification.md). The Linux test transcript is provided in the release assets. Windows was retested locally using the exact downloaded source archive and portable zipapp; this result was obtained after the source archive was produced and is recorded in the release notes. For the actual console, run the commands in Quick start; no simulated GUI screenshot is provided.
 
 ## Roadmap
 
