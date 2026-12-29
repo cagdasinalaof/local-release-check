@@ -12,6 +12,8 @@ A lightweight, offline-first release gate for developers who want evidence befor
 
 **[Download v0.1.0](https://github.com/cagdasinalaof/local-release-check/releases/tag/v0.1.0) · [Quick start](docs/quickstart.md) · [Test evidence](#verified-evidence--not-a-mock-up) · [Report an issue](https://github.com/cagdasinalaof/local-release-check/issues) · [Machine-readable project guide](llms.txt)**
 
+**Documentation / Belgeler:** [English](README.md) · [Türkçe](docs/README.tr.md) · [简体中文](docs/README.zh-Hans.md) · [Español](docs/README.es.md) · [한국어](docs/README.ko.md)
+
 ## See it work in 30 seconds
 
 ![Recorded command output: tests pass, archive verifies, extra file is rejected](docs/release-demo.gif)
@@ -226,7 +228,7 @@ These are proposed milestones, not implemented features or promised dates. The p
 
 ## Contributing
 
-Issues, reproducible failing tests, accessibility and cross-platform reports are welcome. Never include credentials or private files in a report. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+[Support and FAQ](SUPPORT.md). Issues, reproducible failing tests, accessibility and cross-platform reports are welcome. Never include credentials or private files in a report. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
 
 ## Licence
 
