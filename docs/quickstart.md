@@ -1,10 +1,10 @@
-# Quick start — Local Release Check v0.1.0
+# Quick start — Local Release Check v0.1.1
 
-Download the [portable zipapp and checksum list](https://github.com/cagdasinalaof/local-release-check/releases/tag/v0.1.0). It requires Python 3.10 or newer; no pip install or cloud account is required. Use a new empty demo directory and save the downloaded zipapp there.
+Download the [portable zipapp and checksum list](https://github.com/cagdasinalaof/local-release-check/releases). It requires Python 3.10 or newer; no pip install or cloud account is required. Use a new empty demo directory and save the downloaded zipapp there.
 
 ## 1. Verify the downloaded tool
 
-Compare its actual SHA-256 against `SHA256SUMS` from the release. On Linux run `sha256sum local-release-check.pyz`; on macOS `shasum -a 256 local-release-check.pyz`; on Windows PowerShell `Get-FileHash local-release-check.pyz -Algorithm SHA256`. A hash comparison is not a digital signature.
+Compare its actual SHA-256 against `SHA256SUMS` from the release. On Linux run `sha256sum local-release-check-v0.1.1.pyz`; on macOS `shasum -a 256 local-release-check-v0.1.1.pyz`; on Windows PowerShell `Get-FileHash local-release-check-v0.1.1.pyz -Algorithm SHA256`. A hash comparison is not a digital signature.
 
 ## 2. Create a deliberately small, synthetic package
 
@@ -12,16 +12,20 @@ In the new directory, run these commands (substitute `python3` or `py -3` if app
 
 ```sh
 python -c "from pathlib import Path; p=Path('staging'); p.mkdir(); (p/'hello.txt').write_text('Hello release', encoding='utf-8')"
-python local-release-check.pyz --version
-python local-release-check.pyz package staging dist/demo.zip
-python local-release-check.pyz verify dist/demo.zip
+python local-release-check-v0.1.1.pyz --version
+python local-release-check-v0.1.1.pyz package staging dist/demo.zip
+python local-release-check-v0.1.1.pyz verify dist/demo.zip
 ```
 
-Do not overwrite an existing archive: choose another output filename for each run. For a successful verify, expect `status: pass`, a file count, SHA-256 and byte count. Failed checks give non-zero exit codes. See the [actual recorded demo](demo-transcript.md), which includes a deliberately altered synthetic archive that the verifier rejects.
+Do not overwrite an existing archive: choose another output filename for each run. For a successful verify, expect `status: pass`, a file count, SHA-256 and byte count. Failed checks give non-zero exit codes. See the [actual v0.1.0 recorded demo](demo-transcript.md), which includes a deliberately altered synthetic archive that the verifier rejects.
+
+For optional external integrity verification, use `python local-release-check-v0.1.1.pyz verify dist/demo.zip --sha256 EXPECTED_SHA256` with a real independently trusted digest. The wheel is also available for offline installation: `python -m pip install --no-index --no-deps local_release_check-0.1.1-py3-none-any.whl`.
+
+[Verification record](v011-test-evidence.md).
 
 ## 3. Run trusted local build/test commands
 
-Use the [source release](https://github.com/cagdasinalaof/local-release-check/releases/tag/v0.1.0) to run the bundled test suite:
+Use the [source release](https://github.com/cagdasinalaof/local-release-check/releases) to run the bundled test suite:
 
 ```sh
 python -m unittest discover -s tests -v

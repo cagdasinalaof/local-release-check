@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "local-release-check"
+version = "0.1.1"
+description = "Offline-first local release checks, ZIP packaging and SHA-256 verification"
+readme = "README-package.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Çağdaş İNAL"}]
+keywords = ["release", "packaging", "checksum", "developer-tools", "offline-first"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Software Development :: Build Tools",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/cagdasinalaof/local-release-check"
+Issues = "https://github.com/cagdasinalaof/local-release-check/issues"
+Documentation = "https://github.com/cagdasinalaof/local-release-check"
+"Maintainer website" = "https://www.cagdasinal.com.tr/"
+
+[project.scripts]
+local-release-check = "releasecheck:cli"
+
+[tool.setuptools]
+py-modules = ["releasecheck"]

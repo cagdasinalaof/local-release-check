@@ -1,6 +1,6 @@
 # Local Release Check — Türkçe
 
-> Belgeler v0.1.0 ile uyumludur; komut satırı çıktısı İngilizcedir, henüz çevrilmemiştir.
+> Belgeler v0.1.1 ile uyumludur; komut satırı çıktısı İngilizcedir, henüz çevrilmemiştir.
 
 ### Amaç
 Yayın dosyasını GitHub'a yüklemeden önce yerel derleme, test, paketleme ve bütünlük doğrulamasını tek akışta tamamlamak; gereksiz bulut CI çalıştırmalarını azaltmak. Python standart kütüphanesi dışında çalışma zamanı bağımlılığı yoktur.
@@ -18,4 +18,8 @@ python3 -m unittest discover -s tests -v
 
 Örnek komutları kendi projenize uyarlayın; yalnız inceleyip güvendiğiniz yapılandırmaları çalıştırın. Dağıtım klasöründe sadece paylaşılması uygun dosyalar bulunmalıdır. Windows'ta `py -3` veya `python` kullanılabilir. Araç, zararlı yazılım/gizli bilgi tarayıcısı ya da dijital imza değildir. Manifest tek başına yayıncının kimliğini kanıtlamaz; arşiv özetini güvenilir ayrı bir kanaldan paylaşın. Erken aşamadaki bu sürüm Linux ve Windows yerel testleri geçti; macOS doğrulaması bekliyor.
 
-[Hızlı başlangıç](quickstart.md) · [Gerçek test kaydı](demo-transcript.md) · [İndir](https://github.com/cagdasinalaof/local-release-check/releases/tag/v0.1.0) · [English README](../README.md)
+[Hızlı başlangıç](quickstart.md) · [Gerçek test kaydı](demo-transcript.md) · [İndir](https://github.com/cagdasinalaof/local-release-check/releases) · [English README](../README.md)
+
+**v0.1.1:** Linux 27/27; Windows 26 başarılı, POSIX izin testi atlandı; macOS test edilmedi. Bozuk ZIP ve JSON hata yönetimi iyileştirildi. Wheel çevrimdışı kurulabilir. Haricen güvenilir SHA-256 ile doğrulama ve sıkıştırmasız ZIP seçeneği eklendi.
+
+[Verification record / Test evidence](v011-test-evidence.md)

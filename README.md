@@ -2,19 +2,19 @@
 
 ![Local Release Check brand banner: test, package, verify](docs/cover.svg)
 
-[![MIT](https://img.shields.io/badge/License-MIT-2c8c76)](LICENSE) [![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab)](https://www.python.org/) [![Release](https://img.shields.io/badge/Release-v0.1.0-304b65)](../../releases) [![Local Linux tests](https://img.shields.io/badge/Linux%20local-14%2F14-207b56)](#verified-evidence--not-a-mock-up) [![Local Windows tests](https://img.shields.io/badge/Windows%20local-14%2F14-207b56)](#verified-evidence--not-a-mock-up)
+[![MIT](https://img.shields.io/badge/License-MIT-2c8c76)](LICENSE) [![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab)](https://www.python.org/) [![Release](https://img.shields.io/badge/Release-v0.1.1-304b65)](../../releases) [![Local Linux tests](https://img.shields.io/badge/Linux%20local-27%2F27-207b56)](#verified-evidence--not-a-mock-up) [![Local Windows tests](https://img.shields.io/badge/Windows%20local-26%20pass%2C%201%20skip-207b56)](#verified-evidence--not-a-mock-up)
 
 **Test locally. Package deliberately. Verify before publishing.**
 
 A lightweight, offline-first release gate for developers who want evidence before uploading build artifacts. No external runtime dependencies, no hosted service, no automatic GitHub upload. Python 3.10+.
 
-> **Status:** Early v0.1.0 prototype. Linux and Windows local tests passed; macOS and independent review remain pending. The tool does not replace CI or code signing.
+> **Status:** Early v0.1.1 preview. Linux and Windows local tests passed (one Windows POSIX-only skip); macOS remains untested. The tool does not replace CI or code signing.
 
-**[Download v0.1.0](https://github.com/cagdasinalaof/local-release-check/releases/tag/v0.1.0) · [Quick start](docs/quickstart.md) · [Test evidence](#verified-evidence--not-a-mock-up) · [Report an issue](https://github.com/cagdasinalaof/local-release-check/issues) · [Machine-readable project guide](llms.txt)**
+**[Release downloads](https://github.com/cagdasinalaof/local-release-check/releases) · [Quick start](docs/quickstart.md) · [Test evidence](#verified-evidence--not-a-mock-up) · [Report an issue](https://github.com/cagdasinalaof/local-release-check/issues) · [Machine-readable project guide](llms.txt)**
 
 **Documentation / Belgeler:** [English](README.md) · [Türkçe](docs/README.tr.md) · [简体中文](docs/README.zh-Hans.md) · [Español](docs/README.es.md) · [한국어](docs/README.ko.md)
 
-## See it work in 30 seconds
+## See it work in 30 seconds — v0.1.0 recorded demo
 
 ![Recorded command output: tests pass, archive verifies, extra file is rejected](docs/release-demo.gif)
 
@@ -39,7 +39,8 @@ CI is valuable, but not every local iteration needs a remote runner. Local Relea
 - Runs explicitly trusted local build or test commands and stops on failure.
 - Packages a dedicated staging directory with a SHA-256 file manifest.
 - Verifies ZIP contents without extracting them; detects missing, extra, altered, duplicate or unsafe paths.
-- Produces a JSON result and an archive hash suitable for independent release checks.
+- Produces a clean JSON result and an archive hash suitable for independent release checks.
+- Supports optional trusted external SHA-256 verification and uncompressed ZIP storage; stricter archive layout and error handling in v0.1.1.
 
 ### Quick start
 
@@ -65,7 +66,7 @@ It is not a GitHub Actions emulator, malware scanner, secret scanner, package si
 
 ### Downloads and checksums
 
-Use the release page to obtain the portable Python zipapp, source ZIP and checksum list. The zipapp requires Python 3.10+; it is not an installer or native binary. Compare the downloaded file hash against the trusted release checksum before use. For example: `sha256sum local-release-check.pyz` (Linux), `shasum -a 256 local-release-check.pyz` (macOS), or `Get-FileHash local-release-check.pyz -Algorithm SHA256` (PowerShell). Run `python local-release-check.pyz --help`.
+Use the release page to obtain the portable Python zipapp, source ZIP, wheel and checksum list. The wheel can be installed offline with `python -m pip install --no-index --no-deps local_release_check-0.1.1-py3-none-any.whl`. The zipapp requires Python 3.10+; it is not an installer or native binary. Compare the downloaded file hash against the trusted release checksum before use. For example: `sha256sum local-release-check-v0.1.1.pyz` (Linux), `shasum -a 256 local-release-check-v0.1.1.pyz` (macOS), or `Get-FileHash local-release-check-v0.1.1.pyz -Algorithm SHA256` (PowerShell). Run `python local-release-check-v0.1.1.pyz --help`.
 
 ### Tests
 ```sh
@@ -76,6 +77,9 @@ python3 -m unittest discover -s tests -v
 
 <details>
 <summary>🇨🇳 简体中文 / 简体中文说明</summary>
+
+**v0.1.1:** Linux 27/27 通过；Windows 26 通过、1 项 POSIX 权限测试跳过；macOS 未测试。改进损坏 ZIP 与 JSON 错误处理；支持离线 wheel 安装、可信外部 SHA-256 校验和不压缩 ZIP 选项。
+
 
 ### 本项目的目标
 在上传发布文件前，本地完成构建、测试、打包和完整性验证，减少不必要的云端 CI 调用。仅使用 Python 标准库，运行时不依赖云服务。
@@ -98,6 +102,9 @@ python3 -m unittest discover -s tests -v
 <details>
 <summary>🇹🇷 Türkçe</summary>
 
+**v0.1.1:** Linux 27/27; Windows 26 başarılı, POSIX izin testi atlandı; macOS test edilmedi. Bozuk ZIP ve JSON hata yönetimi iyileştirildi. Wheel çevrimdışı kurulabilir. Haricen güvenilir SHA-256 ile doğrulama ve sıkıştırmasız ZIP seçeneği eklendi.
+
+
 ### Amaç
 Yayın dosyasını GitHub'a yüklemeden önce yerel derleme, test, paketleme ve bütünlük doğrulamasını tek akışta tamamlamak; gereksiz bulut CI çalıştırmalarını azaltmak. Python standart kütüphanesi dışında çalışma zamanı bağımlılığı yoktur.
 
@@ -119,6 +126,9 @@ python3 -m unittest discover -s tests -v
 <details>
 <summary>🇪🇸 Español</summary>
 
+**v0.1.1:** Linux 27/27; Windows 26 aprobadas, una prueba de permisos POSIX omitida; macOS no probado. Mejor gestión de ZIP dañados y errores JSON, instalación offline del wheel, digest SHA-256 externo de confianza y ZIP sin compresión.
+
+
 ### Propósito
 Local Release Check es una herramienta ligera que permite ejecutar comprobaciones locales explícitamente autorizadas, preparar un ZIP de publicación y verificar su integridad sin extraerlo. Complementa la integración continua; no emula GitHub Actions ni sustituye las pruebas en distintas plataformas.
 
@@ -139,6 +149,9 @@ Revise la configuración y adapte los comandos al proyecto antes de ejecutarlos.
 
 <details>
 <summary>🇰🇷 한국어</summary>
+
+**v0.1.1:** Linux 27/27 통과, Windows 26개 통과 및 POSIX 권한 테스트 1개 건너뜀, macOS 미검증. 손상된 ZIP 및 JSON 오류 처리 개선, 오프라인 wheel 설치, 신뢰할 수 있는 외부 SHA-256 검증과 무압축 ZIP 옵션.
+
 
 ### 프로젝트 소개
 Local Release Check는 공개 배포 전에 로컬 빌드 및 테스트, 패키징, 무결성 검증을 수행하는 경량 도구입니다. 클라우드 CI를 대체하지 않고 보완하며, GitHub Actions 에뮬레이터가 아닙니다. Python 표준 라이브러리만 사용합니다.
@@ -197,34 +210,36 @@ Use these together where useful. No comparative benchmark or cost-saving figure 
 
 ## Verified evidence — not a mock-up
 
-![Actual Windows PowerShell run: 14 tests passed and archive verification succeeded](docs/windows-verification.png)
-
-*Owner-captured screenshot of the actual Windows rerun (Python 3.14.4; 14/14 passed, archive verification status pass). It is not a simulated interface.*
-
-Actual execution on Linux with Python 3.12.16, 29 December 2026 UTC:
-
-| Check | Observed result |
+| v0.1.1 environment | Local result |
 |---|---|
-| Unit tests | 14/14 passed |
-| Portable zipapp version | 0.1.0 |
-| Package + verification | Passed using synthetic staged file |
-| SHA-256 mismatch / extra file / unsafe path | Rejected in unit tests |
-| Windows · Python 3.14.4 | 14/14 passed; portable package and verify passed |
+| Linux · Python 3.12.16 | 27/27 passed |
+| Linux · Python 3.13.5 | 27/27 passed |
+| Windows · Python 3.14.4 | 26 passed, 1 POSIX-only skip |
 | macOS | Not tested |
+| Linux and Windows | Clean offline wheel install, CLI verification and uninstall passed |
 
-[Read the actual Windows console transcript](docs/windows-verification.md). The Linux test transcript is provided in the release assets. Windows was retested locally using the exact downloaded source archive and portable zipapp; this result was obtained after the source archive was produced and is recorded in the release notes. For the actual console, run the commands in Quick start; no simulated GUI screenshot is provided.
+[Detailed v0.1.1 verification record](docs/v011-test-evidence.md). These are local results, not CI or a security certification. ZIP handling is deliberately constrained; see the verification record and [security policy](SECURITY.md).
+
+<details>
+<summary>Historical v0.1.0 Windows evidence</summary>
+
+![Actual Windows PowerShell run: 14 tests passed](docs/windows-verification.png)
+
+Owner-captured actual Windows v0.1.0 run (Python 3.14.4, 14/14 passed). [Original console transcript](docs/windows-verification.md).
+
+</details>
 
 ## Roadmap
 
 | Priority | Next milestone | Acceptance evidence |
 |---|---|---|
 | P0 | Independently repeat on macOS and minimum supported Python 3.10 | Recorded OS/interpreter, test result, archive verification |
-| P0 | Review ZIP input/resource limits and failure modes | Reproducible synthetic counterexamples, regression tests |
-| P1 | Standard Python wheel and clean-environment installation | Verified package metadata, clean install/uninstall, no runtime dependencies |
+| P0 | Continue ZIP input/resource-limit testing | Larger real fixtures, regression tests |
+| P1 | Extend wheel installation coverage to macOS and minimum Python | Verified clean installation on additional platforms |
 | P1 | Release provenance with trusted external digest/signature | Reproducible artifact identity, externally verifiable signed evidence |
 | P2 | Additional real examples and richer JSON reporting | Documented reference workflows and acceptance tests |
 
-These are proposed milestones, not implemented features or promised dates. The public preview remains v0.1.0; documentation updates do not change the released archive.
+These are proposed milestones, not implemented features or promised dates. The v0.1.1 preview follows the preserved v0.1.0 release; earlier archives remain unchanged.
 
 ## Contributing
 
