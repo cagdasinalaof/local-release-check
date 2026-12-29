@@ -144,6 +144,10 @@ python3 -m unittest discover -s tests -v
 
 ## Workflow at a glance
 
+![Five-stage conceptual workflow infographic](docs/release-process-diagram.png)
+
+*NotebookLM-generated conceptual diagram reviewed against the actual tool. Icons, example hashes and approval symbols are illustrative, not console output or signatures. The developer prepares staging and chooses whether to publish; Local Release Check performs no upload. For real test output, see the evidence section below.*
+
 ```mermaid
 flowchart LR
     A[Trusted build and test commands] --> B{Checks pass?}
