@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Local Release Check">
+  <rect x="0" y="0" width="128" height="128" rx="22" fill="#f3eee6" />
+  <polygon fill="#111214" points="86,32 62,18 22,41 22,87 62,110 102,87 102,57 88,68 88,79 62,94 36,79 36,49 62,34 74,41" />
+  <polygon fill="#bd2925" points="44,51 62,62 106,27 106,43 62,78 44,67" />
+</svg>

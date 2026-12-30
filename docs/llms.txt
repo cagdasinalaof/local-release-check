@@ -20,3 +20,14 @@
 - [简体中文](https://cagdasinalaof.github.io/local-release-check/zh-hans/)
 - [Español](https://cagdasinalaof.github.io/local-release-check/es/)
 - [한국어](https://cagdasinalaof.github.io/local-release-check/ko/)
+
+## Language summaries (localised)
+- [en](https://cagdasinalaof.github.io/local-release-check/): A free Python command-line tool to check, package and verify prepared release files locally.
+- [tr](https://cagdasinalaof.github.io/local-release-check/tr/): Hazırlanmış yazılım sürüm dosyalarını yerelde kontrol eden, paketleyen ve doğrulayan ücretsiz Python komut satırı aracı.
+- [zh-Hans](https://cagdasinalaof.github.io/local-release-check/zh-hans/): 在本地检查、打包并验证已准备好的软件发布文件的免费 Python 命令行工具。
+- [es](https://cagdasinalaof.github.io/local-release-check/es/): Herramienta gratuita de línea de comandos Python para comprobar, empaquetar y verificar localmente archivos de versiones preparadas.
+- [ko](https://cagdasinalaof.github.io/local-release-check/ko/): 준비된 릴리스 파일을 로컬에서 검사하고 패키징 및 검증하는 무료 Python 명령줄 도구.
+
+- [XML sitemap](https://cagdasinalaof.github.io/local-release-check/sitemap.xml): canonical addresses and reciprocal language alternates.
+
+- [Detailed v0.1.1 test record](https://github.com/cagdasinalaof/local-release-check/blob/e1a82e6b17f24c68bde3e9f29b81f54029abf82a/docs/v011-test-evidence.md): exact test environments, results and limitations.
