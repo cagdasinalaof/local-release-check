@@ -1,29 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 310" role="img" aria-labelledby="title desc">
 <title id="title">Local Release Check — check, package, verify</title>
-<desc id="desc">Original typographic project branding, not a screen mockup.</desc>
-<rect width="1280" height="310" rx="12" fill="#101722"/>
-<rect x="0" y="0" width="426" height="5" fill="#50a8ff"/><rect x="426" y="0" width="427" height="5" fill="#ffc66d"/><rect x="853" y="0" width="427" height="5" fill="#56dfad"/>
-<g transform="translate(55 48)">
-<rect width="50" height="50" rx="9" fill="#1e354e"/>
-<path d="m16 15 10 10-10 10m15 0h10" fill="none" stroke="#79beff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<desc id="desc">Original Local Release Check brand banner. Not a screenshot or certification.</desc>
+<rect width="1280" height="310" fill="#111214"/>
+<rect width="9" height="310" fill="#bd2925"/>
+<path d="M55 275H1225" stroke="#34373b" stroke-width="1"/>
+<g transform="translate(56 48) scale(1.35)"><rect x="0" y="0" width="128" height="128" rx="22" fill="#f3eee6" />
+  <polygon fill="#111214" points="86,32 62,18 22,41 22,87 62,110 102,87 102,57 88,68 88,79 62,94 36,79 36,49 62,34 74,41" />
+  <polygon fill="#bd2925" points="44,51 62,62 106,27 106,43 62,78 44,67" /></g>
+<g font-family="Arial, Helvetica, sans-serif">
+ <text x="265" y="73" font-size="17" font-weight="700" fill="#ff665c" letter-spacing="3">OPEN SOURCE · RELEASE ENGINEERING</text>
+ <text x="262" y="147" font-size="57" font-weight="700" fill="#f3eee6" letter-spacing="-2">Local Release Check</text>
+ <text x="265" y="189" font-size="25" fill="#c4c5c7">Check locally. Package deliberately. Verify before publishing.</text>
+ <text x="265" y="235" font-size="17" fill="#f3eee6">PYTHON 3.10+  /  MIT LICENCE  /  PUBLIC PREVIEW</text>
 </g>
-<g font-family="Arial,Helvetica,sans-serif">
- <text x="120" y="68" font-size="15" font-weight="700" letter-spacing="2.1" fill="#79beff">RELEASE ENGINEERING</text>
- <text x="120" y="90" font-size="15" fill="#a4b4c5">A practical tool for developers</text>
- <text x="53" y="160" font-size="56" font-weight="700" letter-spacing="-1.6" fill="#f5f7fa">Local Release Check</text>
- <text x="56" y="201" font-size="24" fill="#becad7">Local tests. Verified release archives.</text>
- <text x="56" y="257" font-size="17" fill="#9fadc1">Python 3.10+   /   MIT licence   /   Public preview</text>
-</g>
-<path d="M777 45v220" stroke="#324153" stroke-width="1"/>
-<g font-family="DejaVu Sans Mono,Consolas,monospace">
- <text x="813" y="65" font-size="15" fill="#9fadc1" letter-spacing="1.2">RELEASE WORKFLOW</text>
- <path d="M832 116v100" fill="none" stroke="#435365" stroke-width="2"/>
- <rect x="811" y="94" width="42" height="42" rx="8" fill="#203a54"/><text x="819" y="120" font-size="16" font-weight="bold" fill="#79beff">01</text>
- <text x="872" y="118" font-size="20" font-weight="bold" fill="#f5f7fa">CHECK</text><text x="872" y="139" font-size="14" fill="#9fadc1">trusted commands</text>
- <rect x="811" y="154" width="42" height="42" rx="8" fill="#443724"/><text x="819" y="180" font-size="16" font-weight="bold" fill="#ffc66d">02</text>
- <text x="872" y="178" font-size="20" font-weight="bold" fill="#f5f7fa">PACKAGE</text><text x="872" y="199" font-size="14" fill="#9fadc1">prepared staging</text>
- <rect x="811" y="214" width="42" height="42" rx="8" fill="#21473c"/><text x="819" y="240" font-size="16" font-weight="bold" fill="#56dfad">03</text>
- <text x="872" y="238" font-size="20" font-weight="bold" fill="#f5f7fa">VERIFY</text><text x="872" y="259" font-size="14" fill="#9fadc1">SHA-256 manifest</text>
-</g>
-<path d="m1200 227 8 8 16-18" fill="none" stroke="#56dfad" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
