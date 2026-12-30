@@ -31,3 +31,10 @@
 - [XML sitemap](https://cagdasinalaof.github.io/local-release-check/sitemap.xml): canonical addresses and reciprocal language alternates.
 
 - [Detailed v0.1.1 test record](https://github.com/cagdasinalaof/local-release-check/blob/e1a82e6b17f24c68bde3e9f29b81f54029abf82a/docs/v011-test-evidence.md): exact test environments, results and limitations.
+
+## Frequently asked questions
+- [en FAQ](https://cagdasinalaof.github.io/local-release-check/#faq)
+- [tr FAQ](https://cagdasinalaof.github.io/local-release-check/tr/#faq)
+- [es FAQ](https://cagdasinalaof.github.io/local-release-check/es/#faq)
+- [zh-hans FAQ](https://cagdasinalaof.github.io/local-release-check/zh-hans/#faq)
+- [ko FAQ](https://cagdasinalaof.github.io/local-release-check/ko/#faq)
