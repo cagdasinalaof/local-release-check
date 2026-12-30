@@ -10,6 +10,9 @@
 
 ## Documentation
 
+- [Official project website](https://cagdasinalaof.github.io/local-release-check/): five-language site, live demo, downloads and verification limits.
+- [Sitemap](https://cagdasinalaof.github.io/local-release-check/sitemap.xml): five public language URLs.
+
 - [Repository and five-language README](https://github.com/cagdasinalaof/local-release-check): English, Turkish, Simplified Chinese, Spanish, Korean; features and limitations.
 - [Release downloads](https://github.com/cagdasinalaof/local-release-check/releases): portable Python zipapp, source archive, wheel and checksums.
 - [Quick start](https://github.com/cagdasinalaof/local-release-check/blob/main/docs/quickstart.md): reproduce a minimal synthetic package.
