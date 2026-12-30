@@ -1,0 +1,22 @@
+# Local Release Check
+
+> MIT-licensed command-line release gate: run trusted local checks, package a prepared directory and verify ZIP content using SHA-256.
+
+- Latest published release represented by this site: v0.1.1 public preview, tag commit e1a82e6b17f24c68bde3e9f29b81f54029abf82a.
+- Python 3.10+; standard library, no required network connection. Portable zipapp, wheel and source archive.
+- Local published release test records: Linux Python 3.12.16 and 3.13.5, 27 passed each; Windows Python 3.14.4, 26 passed, 1 POSIX-only skip, 0 failures; macOS not verified.
+- An embedded manifest is not a signature or publisher identity. Not a secret scanner, malware scanner, or auto-publisher. Only run trusted configurations and use stable staging files.
+
+## Project
+- [GitHub repository](https://github.com/cagdasinalaof/local-release-check)
+- [Release v0.1.1](https://github.com/cagdasinalaof/local-release-check/releases/tag/v0.1.1)
+- [Actual synthetic-fixture terminal transcript](https://cagdasinalaof.github.io/local-release-check/assets/demo-v011.txt)
+- [Security policy](https://github.com/cagdasinalaof/local-release-check/blob/e1a82e6b17f24c68bde3e9f29b81f54029abf82a/SECURITY.md)
+- [Contribution guide](https://github.com/cagdasinalaof/local-release-check/blob/e1a82e6b17f24c68bde3e9f29b81f54029abf82a/CONTRIBUTING.md)
+
+## Languages
+- [English](https://cagdasinalaof.github.io/local-release-check/)
+- [Türkçe](https://cagdasinalaof.github.io/local-release-check/tr/)
+- [简体中文](https://cagdasinalaof.github.io/local-release-check/zh-hans/)
+- [Español](https://cagdasinalaof.github.io/local-release-check/es/)
+- [한국어](https://cagdasinalaof.github.io/local-release-check/ko/)
