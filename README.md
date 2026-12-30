@@ -10,6 +10,8 @@ A lightweight, offline-first release gate for developers who want evidence befor
 
 > **Status:** Early v0.1.1 preview. Linux and Windows local tests passed (one Windows POSIX-only skip); macOS remains untested. The tool does not replace CI or code signing.
 
+**[Project website](https://cagdasinalaof.github.io/local-release-check/) · [Türkçe](https://cagdasinalaof.github.io/local-release-check/tr/)**
+
 **[Release downloads](https://github.com/cagdasinalaof/local-release-check/releases) · [Quick start](docs/quickstart.md) · [Test evidence](#verified-evidence--not-a-mock-up) · [Report an issue](https://github.com/cagdasinalaof/local-release-check/issues) · [Machine-readable project guide](llms.txt)**
 
 **Documentation / Belgeler:** [English](README.md) · [Türkçe](docs/README.tr.md) · [简体中文](docs/README.zh-Hans.md) · [Español](docs/README.es.md) · [한국어](docs/README.ko.md)
