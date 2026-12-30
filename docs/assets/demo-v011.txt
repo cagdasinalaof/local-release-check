@@ -1,0 +1,34 @@
+Local Release Check v0.1.1 — actual synthetic-fixture terminal demonstration
+UTC: 2026-12-30T01:17:40.834219+00:00
+Runtime: 3.12.16 (Linux)
+Portable asset SHA-256: 824adf0ce9b05a2fa27ac92dcddadad49891ca96c8d5b40c1cd33dc0f51335a5
+
+$ python local-release-check-v0.1.1.pyz --version
+0.1.1
+Exit code: 0
+
+$ python local-release-check-v0.1.1.pyz package staging out/demo.zip --store
+{
+  "status": "pass",
+  "files": 1,
+  "archive": {
+    "sha256": "33ef6eaa9371d36a045d81c3fc9afa418ccf4185f40cceef15527b78e5e02cce",
+    "bytes": 411
+  }
+}
+Exit code: 0
+
+$ python local-release-check-v0.1.1.pyz verify out/demo.zip
+{
+  "status": "pass",
+  "files": 1,
+  "archive": {
+    "sha256": "33ef6eaa9371d36a045d81c3fc9afa418ccf4185f40cceef15527b78e5e02cce",
+    "bytes": 411
+  }
+}
+Exit code: 0
+
+$ python local-release-check-v0.1.1.pyz verify out/changed.zip
+{"status": "fail", "error": "integrity mismatch: hello.txt"}
+Exit code: 1
